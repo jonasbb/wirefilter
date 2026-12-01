@@ -8,6 +8,9 @@ use std::iter;
 #[derive(Debug, Default)]
 pub struct UUID4Function {}
 
+/// Compatibility name for Cloudflare's `uuidv4` function.
+pub type UUIDV4Function = UUID4Function;
+
 impl FunctionDefinition for UUID4Function {
     fn check_param(
         &self,

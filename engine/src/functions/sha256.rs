@@ -23,6 +23,9 @@ impl FunctionDefinition for Sha256Function {
         match params.len() {
             0 => {
                 // input: String | Bytes
+                next_param
+                    .arg_kind()
+                    .expect(super::FunctionArgKind::Field)?;
                 next_param.expect_val_type(iter::once(Type::Bytes.into()))?;
             }
             _ => unreachable!(),
